@@ -1,0 +1,139 @@
+;; ──────────────────────────────────────────────
+;; EWW Dashboard - 4 Workspace System
+;; ──────────────────────────────────────────────
+
+(defvar current_workspace "1")
+(defvar notepad_text "")
+
+(deflisten cpu_data :interval "2s" "~/.config/eww/scripts/cpu.sh")
+(deflisten gpu_data :interval "5s" "~/.config/eww/scripts/gpu.sh")
+(deflisten mem_data :interval "3s" "~/.config/eww/scripts/mem.sh")
+(deflisten net_data :interval "2s" "~/.config/eww/scripts/net.sh")
+(deflisten disk_data :interval "10s" "~/.config/eww/scripts/disk.sh")
+(deflisten temp_data :interval "5s" "~/.config/eww/scripts/temp.sh")
+(deflisten mpd_data :interval "1s" "~/.config/eww/scripts/mpd.sh")
+
+;; ── Utility widgets ───────────────────────────
+(defwidget bar [value label]
+  (box :class "sys-bar" :orientation "h"
+    (box :class "sys-bar-fill" :style (str "width: " value "%"))
+    (label :text label :class "sys-bar-label")))
+
+(defwidget icon-btn [icon cmd]
+  (button :onclick cmd :class "dock-btn"
+    (label :text icon :class "dock-icon" :limit-width true)))
+
+;; ── System widgets ────────────────────────────
+(defwidget cpu_widget []
+  (box :class "sys-module"
+    (label :text "CPU" :class "sys-title")
+    (bar :value (str (get (json.from_str cpu_data) "usage")) :label (str (get (json.from_str cpu_data) "usage") "%"))
+    (label :text (str " " (get (json.from_str cpu_data) "temp") "°C") :class "sys-temp")))
+
+(defwidget gpu_widget []
+  (box :class "sys-module"
+    (label :text "GPU" :class "sys-title")
+    (bar :value (str (get (json.from_str gpu_data) "usage")) :label (str (get (json.from_str gpu_data) "usage") "%"))
+    (label :text (str " " (get (json.from_str gpu_data) "mem") "MB / " (get (json.from_str gpu_data) "mem_total") "MB") :class "sys-temp")))
+
+(defwidget mem_widget []
+  (box :class "sys-module"
+    (label :text "MEM" :class "sys-title")
+    (bar :value (str (get (json.from_str mem_data) "percent")) :label (str (get (json.from_str mem_data) "used") "G / " (get (json.from_str mem_data) "total") "G"))
+    (label :text (str "Swap: " (get (json.from_str mem_data) "swap_used") "G") :class "sys-temp")))
+
+(defwidget net_widget []
+  (box :class "sys-module"
+    (label :text "NET" :class "sys-title")
+    (label :text (str "↓ " (get (json.from_str net_data) "down") " KB/s") :class "sys-text")
+    (label :text (str "↑ " (get (json.from_str net_data) "up") " KB/s") :class "sys-text")))
+
+(defwidget disk_widget []
+  (box :class "sys-module"
+    (label :text "DISK" :class "sys-title")
+    (bar :value (str (get (json.from_str disk_data) "percent")) :label (str (get (json.from_str disk_data) "used") " / " (get (json.from_str disk_data) "total")))
+    (label :text (str (get (json.from_str disk_data) "percent") "%") :class "sys-temp")))
+
+(defwidget temp_widget []
+  (box :class "sys-module"
+    (label :text "TEMP" :class "sys-title")
+    (label :text (str "CPU " (get (json.from_str temp_data) "cpu") "°C") :class "sys-text")
+    (label :text (str "GPU " (get (json.from_str temp_data) "gpu") "°C") :class "sys-text")
+    (if (> (get (json.from_str temp_data) "nvme") 0)
+      (label :text (str "NVMe " (get (json.from_str temp_data) "nvme") "°C") :class "sys-text"))))
+
+;; ── Music player ──────────────────────────────
+(defwidget music_widget []
+  (box :class "music-module" :orientation "v"
+    (label :text "♫ Now Playing" :class "music-title")
+    (label :text (get (json.from_str mpd_data) "title") :class "music-track")
+    (label :text (get (json.from_str mpd_data) "artist") :class "music-artist")
+    (box :class "music-progress" :orientation "h"
+      (box :class "music-progress-fill" :style (str "width: " (get (json.from_str mpd_data) "percent") "%")))
+    (box :class "music-time" :orientation "h" :space-evenly true
+      (label :text (str (sec_to_min (get (json.from_str mpd_data) "elapsed"))) :class "music-time-text")
+      (label :text (str (sec_to_min (get (json.from_str mpd_data) "duration"))) :class "music-time-text"))
+    (box :class "music-controls" :orientation "h" :space-evenly true
+      (button :onclick "mpc prev" :class "ctrl-btn" (label :text "⏮" :class "ctrl-icon"))
+      (button :onclick "mpc toggle" :class "ctrl-btn" (label :text (if (string:equal? (get (json.from_str mpd_data) "state") "play") "⏸" "▶") :class "ctrl-icon"))
+      (button :onclick "mpc next" :class "ctrl-btn" (label :text "⏭" :class "ctrl-icon")))
+    (label :text (str "Queue: " (get (json.from_str mpd_data) "queue") " tracks") :class "music-queue")))
+
+;; ── Dock ──────────────────────────────────────
+(defwidget dock_content []
+  (box :class "dock" :orientation "h" :space-evenly true
+    (icon-btn :icon "🦊" :cmd "hyprctl dispatch exec brave")
+    (icon-btn :icon "💻" :cmd "hyprctl dispatch exec code")
+    (icon-btn :icon "🎵" :cmd "hyprctl dispatch exec foot -e ncmpcpp")
+    (icon-btn :icon "📁" :cmd "hyprctl dispatch exec nautilus")
+    (if (string:equal? current_workspace "3")
+      (icon-btn :icon "🤖" :cmd "hyprctl dispatch exec ollama"))
+    (if (string:equal? current_workspace "4")
+      (icon-btn :icon "📝" :cmd "hyprctl dispatch exec gnome-text-editor"))))
+
+;; ── Notepad ───────────────────────────────────
+(defwidget notepad_widget []
+  (revealer :reveal (string:equal? current_workspace "4")
+    (box :class "notepad-module"
+      (label :text "📝 Notes" :class "notepad-title")
+      (entry :class "notepad-entry" :placeholder "Type something..." :text notepad_text :onchange "eww update notepad_text={}"))))
+
+;; ── Dashboard (WS1) ───────────────────────────
+(defwidget dashboard_content []
+  (revealer :reveal (string:equal? current_workspace "1")
+    (box :class "dashboard" :orientation "v" :space-evenly false
+      (box :class "sys-section" :orientation "h" :space-evenly true
+        (cpu_widget) (gpu_widget) (mem_widget))
+      (box :class "sys-section" :orientation "h" :space-evenly true
+        (net_widget) (disk_widget) (temp_widget))
+      (box :class "mid-section" :orientation "h" :space-evenly true
+        (music_widget))
+      (dock_content))))
+
+;; ── Strip (WS2/3/4) ───────────────────────────
+(defwidget strip_content []
+  (revealer :reveal (not (string:equal? current_workspace "1"))
+    (box :class "strip" :orientation "h" :space-evenly true
+      (label :text (str "CPU: " (get (json.from_str cpu_data) "usage") "%") :class "strip-text")
+      (label :text (str "MEM: " (get (json.from_str mem_data) "percent") "%") :class "strip-text")
+      (label :text (str "DISK: " (get (json.from_str disk_data) "percent") "%") :class "strip-text")
+      (label :text (str "NET: ↓" (get (json.from_str net_data) "down") " ↑" (get (json.from_str net_data) "up")) :class "strip-text")
+      (label :text (str "CPU: " (get (json.from_str temp_data) "cpu") "°C") :class "strip-text")
+      (dock_content))))
+
+;; ── Windows ──────────────────────────────────
+(defwindow system_dashboard
+  :monitor 0
+  :geometry (geometry :x "0" :y "0" :width "100%" :height "100%")
+  :stacking "bg"
+  :windowtype "desktop"
+  :focusable false
+  (dashboard_content))
+
+(defwindow strip
+  :monitor 0
+  :geometry (geometry :x "0" :y "0" :width "100%" :height "100%")
+  :stacking "bg"
+  :windowtype "desktop"
+  :focusable false
+  (strip_content))

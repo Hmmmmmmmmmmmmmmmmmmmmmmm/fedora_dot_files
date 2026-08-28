@@ -1,0 +1,7 @@
+{
+  "custom/power": {
+    "format": "\uf3e4",
+    "on-click": "foot -e ~/.config/waybar/presets/mechabar/scripts/power",
+    "tooltip-format": "Power Menu"
+  }
+}

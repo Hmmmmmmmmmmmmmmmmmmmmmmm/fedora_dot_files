@@ -1,0 +1,137 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Font Awesome 6 Free", "sans-serif";
+  font-size: 10px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(30, 30, 46, 0.4);
+  border-radius: 16px;
+  border: 1px solid rgba(203, 166, 247, 0.3);
+}
+
+tooltip {
+  background: rgba(30, 30, 46, 0.95);
+  border: 1px solid rgba(203, 166, 247, 0.4);
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: #cdd6f4;
+}
+
+#workspaces {
+  margin: 4px 6px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  margin: 0 2px;
+  background: transparent;
+  color: #585b70;
+  border-radius: 12px;
+  min-width: 24px;
+}
+
+#workspaces button.active {
+  background: rgba(203, 166, 247, 0.25);
+  color: #cba6f7;
+}
+
+#workspaces button:hover {
+  background: rgba(203, 166, 247, 0.15);
+  color: #cba6f7;
+}
+
+#workspaces button.empty {
+  color: #313244;
+}
+
+#window {
+  margin: 4px 8px;
+  color: #a6adc8;
+  font-size: 10px;
+}
+
+#clock {
+  margin: 4px 12px;
+  color: #cdd6f4;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+#custom-gpu,
+#custom-cpu,
+#memory,
+#network,
+#custom-media,
+#pulseaudio {
+  margin: 4px 2px;
+  padding: 0 8px;
+  border-radius: 12px;
+}
+
+#custom-gpu {
+  color: #cba6f7;
+  background: rgba(32, 32, 48, 0.5);
+}
+
+#custom-cpu {
+  color: #fab387;
+  background: rgba(32, 32, 48, 0.5);
+}
+
+#memory {
+  color: #f9e2af;
+  background: rgba(32, 32, 48, 0.5);
+}
+
+#network {
+  color: #89b4fa;
+  background: rgba(32, 32, 48, 0.5);
+}
+
+#network.disconnected {
+  color: #f38ba8;
+}
+
+#custom-media {
+  color: #a6e3a1;
+  background: rgba(21, 21, 32, 0.5);
+}
+
+#custom-media.playing {
+  color: #a6e3a1;
+}
+
+#custom-media.paused {
+  color: #6c7086;
+}
+
+#custom-media.idle {
+  color: #585b70;
+}
+
+#pulseaudio {
+  color: #a6e3a1;
+  background: rgba(21, 21, 32, 0.5);
+}
+
+#pulseaudio.muted {
+  color: #f38ba8;
+}
+
+#custom-gpu.critical,
+#custom-cpu.critical,
+#memory.critical {
+  color: #f38ba8;
+  animation: blink-critical 1s steps(15) infinite alternate;
+}
+
+@keyframes blink-critical {
+  to {
+    color: #45475a;
+  }
+}

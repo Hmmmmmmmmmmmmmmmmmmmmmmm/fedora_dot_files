@@ -1,0 +1,15 @@
+{
+  "cpu": {
+    "interval": 10,
+    "format": "\uf0db {usage}%",
+    "format-warning": "\uf028 {usage}%",
+    "format-critical": "\uf028 {usage}%",
+    "min-length": 7,
+    "max-length": 7,
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "tooltip": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "network": {
+    "interval": 10,
+    "format": "\uf4e8",
+    "format-ethernet": "\uf0e8",
+    "format-wifi": "{icon}",
+    "format-disconnected": "\uf4ef",
+    "format-disabled": "\uf4ee",
+    "format-icons": ["\uf4df", "\uf4e2", "\uf4e5", "\uf4e8"],
+    "min-length": 2,
+    "max-length": 2,
+    "on-click": "foot -e ~/.config/waybar/presets/mechabar/scripts/network",
+    "on-click-right": "~/.config/waybar/presets/mechabar/scripts/network off",
+    "tooltip-format": "<b>Gateway</b>: {gwaddr}",
+    "tooltip-format-ethernet": "<b>Interface</b>: {ifname}",
+    "tooltip-format-wifi": "<b>Network</b>: {essid}\n<b>IP Addr</b>: {ipaddr}/{cidr}\n<b>Strength</b>: {signalStrength}%\n<b>Frequency</b>: {frequency} GHz",
+    "tooltip-format-disconnected": "Wi-Fi Disconnected",
+    "tooltip-format-disabled": "Wi-Fi Disabled"
+  }
+}

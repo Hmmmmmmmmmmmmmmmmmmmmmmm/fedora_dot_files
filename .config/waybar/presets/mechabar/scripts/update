@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+#
+# Update packages using DNF (Fedora)
+# Passing "module" returns the update status in JSON format
+#
+# Requires dnf
+
+FG_GREEN="\e[32m"
+FG_BLUE="\e[34m"
+FG_RESET="\e[39m"
+TIMEOUT=30
+
+printf() {
+  command printf "$@" >&2
+}
+
+check_updates() {
+  local output status
+  output=$(timeout $TIMEOUT dnf check-update -q 2>/dev/null)
+  status=$?
+  if ((status != 0 && status != 100)); then
+    FAILED=true
+    return 1
+  fi
+  UPDATES=$(echo "$output" | grep -c "^[a-z]" 2>/dev/null || echo 0)
+}
+
+update_packages() {
+  printf "%bUpdating packages...%b\n" "$FG_BLUE" "$FG_RESET"
+  sudo dnf upgrade --refresh -y
+  notify-send "Update Complete" -i "package-install"
+  printf "\n%bUpdate complete!%b\n" "$FG_GREEN" "$FG_RESET"
+  read -rsn 1 -p "Press any key to exit..."
+}
+
+display_module() {
+  local icon tooltip
+  if $FAILED; then
+    icon='\uf092'
+    tooltip="<b>Failed to fetch updates</b>\nRight-click to retry"
+  elif ((UPDATES == 0)); then
+    icon='\uf39f'
+    tooltip="No updates available"
+  else
+    icon='\uf420'
+    tooltip="<b>DNF</b>: $UPDATES updates available"
+  fi
+  cat <<- EOF
+    { "text": "$icon", "tooltip": "$tooltip" }
+EOF
+}
+
+main() {
+  FAILED=false
+  UPDATES=0
+
+  case $1 in
+    module)
+      check_updates
+      display_module
+      ;;
+    *)
+      trap "pkill -RTMIN+1 waybar" EXIT
+      printf "%bChecking for updates...%b\n" "$FG_BLUE" "$FG_RESET"
+      check_updates
+      update_packages
+      ;;
+  esac
+}
+
+main "$@"

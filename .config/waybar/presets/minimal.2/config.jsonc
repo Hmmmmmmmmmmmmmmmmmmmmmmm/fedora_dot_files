@@ -1,0 +1,101 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/gpu",
+    "custom/cpu",
+    "memory",
+    "network",
+    "custom/media",
+    "pulseaudio"
+  ],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "persistent_workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "all-outputs": true,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 50,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "format-alt": "{:%A, %B %d, %Y}",
+    "interval": 60
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\uf026 MUTED",
+    "format-icons": {
+      "headphone": "\uf025",
+      "hands-free": "\uf025",
+      "headset": "\uf025",
+      "phone": "\uf0d5",
+      "portable": "\uf0d5",
+      "car": "\uf0b9",
+      "default": ["\uf027", "\uf028"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "custom/cpu": {
+    "interval": 4,
+    "return-type": "json",
+    "exec": "/home/vanitas/.config/waybar/presets/minimal.2/scripts/cpu.sh",
+    "format": "\uf085{text}",
+    "tooltip": "true",
+    "tooltip-format": "{alt}"
+  },
+  "memory": {
+    "format": "\uef45 {percentage}%",
+    "interval": 5
+  },
+  "custom/gpu": {
+    "interval": 4,
+    "return-type": "json",
+    "exec": "~/.config/waybar/presets/minimal.2/scripts/nvidia.sh",
+    "format": "<span size='x-large' rise='-2500'>\uf2db</span>{text}",
+    "tooltip": "true",
+    "tooltip-format": "{alt}"
+  },
+  "network": {
+    "format-wifi": "\uf1eb {signalStrength}%",
+    "format-ethernet": "\uf0e8 ETH",
+    "format-disconnected": "\uf127 OFF",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "tooltip-format-disconnected": "Disconnected"
+  },
+  "custom/media": {
+    "interval": 1,
+    "return-type": "json",
+    "exec": "~/.config/waybar/presets/minimal.2/scripts/media.sh",
+    "format": "{}",
+    "on-click": "playerctl play-pause 2>/dev/null || mpc toggle 2>/dev/null",
+    "on-click-right": "playerctl next 2>/dev/null || mpc next 2>/dev/null",
+    "on-click-middle": "playerctl previous 2>/dev/null || mpc prev 2>/dev/null",
+    "tooltip": true
+  }
+}

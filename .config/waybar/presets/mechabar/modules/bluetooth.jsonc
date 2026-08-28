@@ -1,0 +1,21 @@
+{
+  "bluetooth": {
+    "format": "\uf0af",
+    "format-disabled": "\uf0b2",
+    "format-off": "\uf0b2",
+    "format-on": "\uf0b0",
+    "format-connected": "\uf0b1",
+    "min-length": 2,
+    "max-length": 2,
+    "on-click": "foot -e ~/.config/waybar/presets/mechabar/scripts/bluetooth",
+    "on-click-right": "~/.config/waybar/presets/mechabar/scripts/bluetooth off",
+    "tooltip-format": "Device Addr: {device_address}",
+    "tooltip-format-disabled": "Bluetooth Disabled",
+    "tooltip-format-off": "Bluetooth Off",
+    "tooltip-format-on": "Bluetooth Disconnected",
+    "tooltip-format-connected": "Device: {device_alias}",
+    "tooltip-format-enumerate-connected": "Device: {device_alias}",
+    "tooltip-format-connected-battery": "Device: {device_alias}\nBattery: {device_battery_percentage}%",
+    "tooltip-format-enumerate-connected-battery": "Device: {device_alias}\nBattery: {device_battery_percentage}%"
+  }
+}

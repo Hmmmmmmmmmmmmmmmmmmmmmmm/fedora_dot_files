@@ -1,0 +1,145 @@
+#!/bin/bash
+
+set -e
+
+CMD="${1:-show}"
+
+find_terminals() {
+  hyprctl clients -j 2>/dev/null | python3 -c "
+import sys, json
+clients = json.load(sys.stdin)
+filter_class = '${1}'
+filter_pid = '${2}'
+for c in clients:
+    cls = c.get('class','')
+    pid = str(c.get('pid',''))
+    title = c.get('title','')
+    if cls != 'foot' and cls != 'kitty' and cls != 'alacritty' and cls != 'wezterm' and cls != 'ghostty':
+        continue
+    if filter_pid and pid != filter_pid:
+        continue
+    if filter_class and filter_class.lower() not in cls.lower() and filter_class not in str(pid) and filter_class.lower() not in title.lower():
+        continue
+    print(f\"{pid}|{c['address']}|{cls}|{title[:60]}\")
+"
+}
+
+show() {
+  local filter="$1"
+  echo "── Terminals ──────────────────────────"
+  find_terminals "" "" | while IFS='|' read -r pid addr cls title; do
+    local alpha="?"
+    alpha=$(hyprctl clients -j 2>/dev/null | python3 -c "import sys,json; c=[x for x in json.load(sys.stdin) if x.get('address')=='$addr']; print('?')" 2>/dev/null)
+    printf "  %-5s %-8s %-60s\n" "$pid" "$cls" "$title"
+  done
+  echo "───────────────────────────────────────"
+}
+
+set_opacity() {
+  local value="$1" filter="${2:-}"
+  # Validate
+  if ! echo "$value" | grep -qE '^0?\.?[0-9]+$'; then
+    echo "Invalid opacity value: $value (use 0.0–1.0)"
+    exit 1
+  fi
+  local min max
+  min=$(echo "$value < 0" | bc -l 2>/dev/null || echo 1)
+  max=$(echo "$value > 1" | bc -l 2>/dev/null || echo 0)
+  [ "$(echo "$value < 0" | bc -l 2>/dev/null)" = "1" ] && echo "Minimum: 0.0" && exit 1
+  [ "$(echo "$value > 1" | bc -l 2>/dev/null)" = "1" ] && echo "Maximum: 1.0" && exit 1
+
+  if [ -n "$filter" ]; then
+    # Match by PID first, then by partial class/title
+    local addr pid
+    if echo "$filter" | grep -qE '^[0-9]+$'; then
+      # It looks like a PID
+      match=$(find_terminals "" "$filter" | head -1)
+      if [ -z "$match" ]; then
+        # Try as title search
+        match=$(find_terminals "$filter" "" | head -1)
+      fi
+    else
+      match=$(find_terminals "$filter" "" | head -1)
+    fi
+    if [ -z "$match" ]; then
+      echo "No terminal found matching: $filter"
+      exit 1
+    fi
+    pid=$(echo "$match" | cut -d'|' -f1)
+    addr=$(echo "$match" | cut -d'|' -f2)
+    hyprctl dispatch setprop address:$addr alpha "$value" 2>/dev/null
+    echo "Set opacity $value for PID $pid"
+  else
+    # All terminals
+    local total=0
+    while IFS='|' read -r pid addr cls title; do
+      hyprctl dispatch setprop address:$addr alpha "$value" 2>/dev/null
+      echo "  PID $pid ($cls) → $value"
+      total=$((total + 1))
+    done < <(find_terminals "" "")
+    [ "$total" -eq 0 ] && echo "No terminals found." || echo "Set opacity $value for $total terminal(s)"
+  fi
+}
+
+reset_opacity() {
+  local filter="${2:-}" default_val="${DEFAULT_OPACITY:-1.0}"
+  if [ -n "$filter" ]; then
+    local match
+    if echo "$filter" | grep -qE '^[0-9]+$'; then
+      match=$(find_terminals "" "$filter" | head -1)
+      [ -z "$match" ] && match=$(find_terminals "$filter" "" | head -1)
+    else
+      match=$(find_terminals "$filter" "" | head -1)
+    fi
+    if [ -z "$match" ]; then
+      echo "No terminal found matching: $filter"
+      exit 1
+    fi
+    local addr pid
+    addr=$(echo "$match" | cut -d'|' -f2)
+    pid=$(echo "$match" | cut -d'|' -f1)
+    hyprctl dispatch setprop address:$addr alpha "$default_val" 2>/dev/null
+    echo "Reset opacity for PID $pid → $default_val"
+  else
+    local total=0
+    while IFS='|' read -r pid addr cls title; do
+      hyprctl dispatch setprop address:$addr alpha "$default_val" 2>/dev/null
+      echo "  PID $pid → $default_val"
+      total=$((total + 1))
+    done < <(find_terminals "" "")
+    [ "$total" -eq 0 ] && echo "No terminals found." || echo "Reset opacity for $total terminal(s) → $default_val"
+  fi
+}
+
+case "$CMD" in
+  show|list)
+    show "$2"
+    ;;
+  set)
+    [ -z "$2" ] && echo "Usage: term-opacity set <0.0-1.0> [pid|search]" && exit 1
+    set_opacity "$2" "$3"
+    ;;
+  reset|unset)
+    reset_opacity "$@"
+    ;;
+  help|--help|-h)
+    echo "Usage: term-opacity <command> [args]"
+    echo ""
+    echo "Commands:"
+    echo "  show                         List terminals and current opacity"
+    echo "  set <0.0-1.0>               Set opacity for ALL terminals"
+    echo "  set <0.0-1.0> <pid>         Set opacity for a specific PID"
+    echo "  set <0.0-1.0> <search>      Set opacity for terminal matching name"
+    echo "  reset                        Reset all to default (windowrule)"
+    echo "  reset <pid|search>           Reset one terminal"
+    echo ""
+    echo "Examples:"
+    echo "  term-opacity set 0.3         # All terminals → 30% opaque"
+    echo "  term-opacity set 0.5 3787    # Only PID 3787"
+    echo "  term-opacity set 0.7 btop    # Terminal with 'btop' in title"
+    echo "  term-opacity reset           # Revert all to windowrule default"
+    ;;
+  *)
+    show
+    ;;
+esac

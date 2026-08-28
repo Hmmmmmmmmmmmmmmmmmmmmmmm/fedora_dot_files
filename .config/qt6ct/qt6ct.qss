@@ -1,0 +1,338 @@
+/* Dark theme refinements for Strawberry Music Player */
+
+/* Main window background */
+QMainWindow {
+    background-color: #2b2b2b;
+}
+
+/* Sidebar and panels */
+QTreeView, QListView, QTableView {
+    background-color: #2b2b2b;
+    alternate-background-color: #323232;
+    selection-background-color: #3daee9;
+    selection-color: #ffffff;
+    border: none;
+    outline: none;
+}
+
+QTreeView::item, QListView::item, QTableView::item {
+    padding: 4px 2px;
+}
+
+QTreeView::item:hover, QListView::item:hover, QTableView::item:hover {
+    background-color: #3a3a3a;
+}
+
+QTreeView::branch:selected {
+    background-color: #3daee9;
+}
+
+/* Header sections */
+QHeaderView::section {
+    background-color: #333333;
+    padding: 4px;
+    border: none;
+    border-bottom: 1px solid #4a4a4a;
+    color: #aaaaaa;
+    font-weight: bold;
+}
+
+/* Tab bar */
+QTabBar::tab {
+    background-color: #333333;
+    color: #aaaaaa;
+    padding: 6px 12px;
+    border: none;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: #3daee9;
+    color: #ffffff;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #404040;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #3c3c3c;
+    color: #dddddd;
+    border: 1px solid #555555;
+    border-radius: 3px;
+    padding: 4px 12px;
+    min-height: 24px;
+}
+
+QPushButton:hover {
+    background-color: #4a4a4a;
+    border-color: #3daee9;
+}
+
+QPushButton:pressed {
+    background-color: #2a2a2a;
+}
+
+QPushButton:disabled {
+    color: #666666;
+    background-color: #333333;
+}
+
+/* Sliders (volume, seek) */
+QSlider::groove:horizontal {
+    background: #444444;
+    height: 4px;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background: #3daee9;
+    width: 14px;
+    height: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #3daee9;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #5bbff3;
+}
+
+/* Scroll bars */
+QScrollBar:vertical {
+    background: #2b2b2b;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: #555555;
+    min-height: 30px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #777777;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: #2b2b2b;
+    height: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background: #555555;
+    min-width: 30px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #777777;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* Toolbar / Play controls */
+QToolBar {
+    background-color: #2b2b2b;
+    border: none;
+    spacing: 4px;
+    padding: 2px;
+}
+
+QToolBar::separator {
+    background-color: #444444;
+    width: 1px;
+    margin: 4px 2px;
+}
+
+QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 3px;
+    padding: 4px;
+}
+
+QToolButton:hover {
+    background-color: #3a3a3a;
+}
+
+QToolButton:pressed {
+    background-color: #333333;
+}
+
+/* Menu bar and menus */
+QMenuBar {
+    background-color: #2b2b2b;
+    border-bottom: 1px solid #3a3a3a;
+    color: #cccccc;
+}
+
+QMenuBar::item {
+    padding: 4px 8px;
+}
+
+QMenuBar::item:selected {
+    background-color: #3daee9;
+    color: #ffffff;
+}
+
+QMenu {
+    background-color: #333333;
+    border: 1px solid #4a4a4a;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 4px 24px;
+    color: #cccccc;
+}
+
+QMenu::item:selected {
+    background-color: #3daee9;
+    color: #ffffff;
+}
+
+QMenu::separator {
+    background-color: #4a4a4a;
+    height: 1px;
+    margin: 4px 8px;
+}
+
+/* Status bar */
+QStatusBar {
+    background-color: #252525;
+    color: #888888;
+    border-top: 1px solid #3a3a3a;
+}
+
+/* Labels */
+QLabel {
+    color: #cccccc;
+}
+
+/* Group boxes */
+QGroupBox {
+    border: 1px solid #4a4a4a;
+    border-radius: 4px;
+    margin-top: 12px;
+    padding-top: 12px;
+    color: #aaaaaa;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    padding: 0 6px;
+}
+
+/* Line edits / spinboxes */
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: #3a3a3a;
+    color: #dddddd;
+    border: 1px solid #555555;
+    border-radius: 3px;
+    padding: 3px 6px;
+    selection-background-color: #3daee9;
+}
+
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {
+    border-color: #3daee9;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border: 5px solid transparent;
+    border-top-color: #aaaaaa;
+    border-bottom: none;
+    margin-top: 3px;
+}
+
+/* Checkboxes and radio buttons */
+QCheckBox, QRadioButton {
+    color: #cccccc;
+    spacing: 6px;
+}
+
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #666666;
+    border-radius: 2px;
+    background-color: #3a3a3a;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #3daee9;
+    border-color: #3daee9;
+}
+
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #666666;
+    border-radius: 7px;
+    background-color: #3a3a3a;
+}
+
+QRadioButton::indicator:checked {
+    background-color: #3daee9;
+    border-color: #3daee9;
+}
+
+/* Progress bar (analyzer etc) */
+QProgressBar {
+    background-color: #3a3a3a;
+    border: none;
+    border-radius: 3px;
+    text-align: center;
+    color: transparent;
+    height: 6px;
+}
+
+QProgressBar::chunk {
+    background-color: #3daee9;
+    border-radius: 3px;
+}
+
+/* Splitter handles */
+QSplitter::handle {
+    background-color: #3a3a3a;
+    width: 2px;
+}
+
+/* Tool tips */
+QToolTip {
+    background-color: #333333;
+    border: 1px solid #3daee9;
+    border-radius: 3px;
+    color: #cccccc;
+    padding: 4px 8px;
+}
+
+/* Strawberry-specific: context panel */
+#ContextWidget {
+    background-color: #2b2b2b;
+}
+
+/* Strawberry-specific: playlist */
+#PlaylistView {
+    background-color: #252525;
+}

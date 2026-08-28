@@ -1,0 +1,270 @@
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "name": "main",
+    "height": 28,
+    "reload_style_on_change": true,
+    "margin-top": 8,
+    "margin-left": 24,
+    "margin-right": 24,
+
+    "modules-left": [
+      "group/traym",
+      "hyprland/workspaces",
+      "hyprland/submap",
+      "hyprland/window"
+    ],
+
+    "modules-right": [
+      "custom/spacer1",
+      "cpu",
+      "temperature",
+      "custom/nvidia",
+      "memory#ram",
+      "memory#swap",
+      "disk",
+      "network#info",
+      "custom/spacer2",
+      "pulseaudio#input",
+      "pulseaudio#output",
+      "custom/spacer3",
+      "hyprland/language",
+      "backlight",
+      "custom/spacer4",
+      "custom/timer",
+      "clock",
+      "custom/weather"
+    ],
+
+    "disk": {
+      "interval": 16,
+      "format": "\uf0c7 {percentage_used}%",
+      "tooltip": "{}",
+      "tooltip-format": "Free {free}",
+      "states": {
+        "warning": 85,
+        "critical": 95
+      }
+    },
+
+    "custom/timer": {
+      "exec": "~/.config/waybar/presets/mocha-power/scripts/timer.sh",
+      "return-type": "json",
+      "format": "{}",
+      "on-click": "~/.config/waybar/presets/mocha-power/scripts/timer.sh click",
+      "on-click-right": "~/.config/waybar/presets/mocha-power/scripts/timer.sh right",
+      "on-click-middle": "~/.config/waybar/presets/mocha-power/scripts/timer.sh middle",
+      "on-scroll-up": "~/.config/waybar/presets/mocha-power/scripts/timer.sh down",
+      "on-scroll-down": "~/.config/waybar/presets/mocha-power/scripts/timer.sh up",
+      "tooltip": true,
+      "escape": true,
+      "scroll-step": 10
+    },
+
+    "custom/weather": {
+      "format": "{}",
+      "tooltip": true,
+      "interval": 1800,
+      "exec": "curl -s 'wttr.in/Helsinki?format=%C+%t' 2>/dev/null || echo ''",
+      "tooltip-format": "Weather"
+    },
+
+    "group/traym": {
+      "orientation": "horizontal",
+      "drawer": {},
+      "modules": ["custom/trayicon", "tray"]
+    },
+
+    "backlight": {
+      "format": "{icon} {percent}%",
+      "format-icons": ["\uf589", "\uf58b", "\uf58d", "\uf58f", "\uf3e6"],
+      "scroll-step": 1,
+      "on-scroll-up": "brightnessctl set 2%-",
+      "on-scroll-down": "brightnessctl set +2%"
+    },
+
+    "custom/nvidia": {
+      "interval": 4,
+      "return-type": "json",
+      "exec": "~/.config/waybar/presets/mocha-power/scripts/nvidia.sh",
+      "format": "<span size='x-large' rise='-2500'>\uf0b1</span>{text}",
+      "tooltip": "true",
+      "tooltip-format": "{alt}"
+    },
+
+    "clock": {
+      "interval": 1,
+      "format": "\ue751 {:%H:%M:%S  \ueab0 %a %d.%m}",
+      "tooltip-format": "{calendar}",
+      "calendar": {
+        "weeks-pos": "right",
+        "mode": "month",
+        "format": {
+          "months": "<span color='#cba6f7'><b>{}</b></span>",
+          "days": "<span color='#cdd6f4'><b>{}</b></span>",
+          "weeks": "<span color='#94e2d5'> W{}</span>",
+          "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+          "today": "<span color='#f5e0dc'><b><u>{}</u></b></span>"
+        }
+      }
+    },
+
+    "cpu": {
+      "interval": 4,
+      "min-length": 6,
+      "format": "\uf5cb {usage}%",
+      "states": {
+        "warning": 80,
+        "critical": 95
+      }
+    },
+
+    "hyprland/language": {
+      "format": "\uf120 {}",
+      "format-fi": "Vittu",
+      "format-ru": "\u0411\u043b\u044f\u0442\u044c",
+      "min-length": 8,
+      "on-click": "hyprctl switchxkblayout current next",
+      "tooltip": false,
+      "class": "language"
+    },
+
+    "memory#ram": {
+      "interval": 4,
+      "format": "\uef45 {percentage}%",
+      "states": {
+        "warning": 80,
+        "critical": 95
+      },
+      "tooltip": "{}",
+      "tooltip-format": "{used}/{total} GiB"
+    },
+
+    "memory#swap": {
+      "interval": 16,
+      "format": "\uf0bd {swapPercentage}%",
+      "tooltip": "{}",
+      "tooltip-format": "{swapUsed}/{swapTotal}GiB"
+    },
+
+    "network#info": {
+      "interval": 2,
+      "format": "\uf6d9  Offline",
+      "format-wifi": "{icon} {bandwidthDownBits}",
+      "format-ethernet": "\uf0e8 {bandwidthDownBits}",
+      "min-length": 11,
+      "tooltip": "{}",
+      "tooltip-format-wifi": "{ifname}\n{essid}\n{signalStrength}% \n{frequency} GHz\n\uf0da {bandwidthDownBits}\n\uf552 {bandwidthUpBits}",
+      "tooltip-format-ethernet": "{ifname}\n\uf0da {bandwidthDownBits} \n\uf552 {bandwidthUpBits}",
+      "on-click": "iwgtk",
+      "format-icons": ["\uf5eb", "\uf5df", "\uf5e2", "\uf5e5", "\uf5e8"],
+      "states": {
+        "normal": 25
+      }
+    },
+
+    "hyprland/submap": {
+      "always-on": true,
+      "default-submap": "",
+      "format": "{}",
+      "tooltip": false
+    },
+
+    "hyprland/window": {
+      "format": "{title}",
+      "max-length": 48,
+      "tooltip": false,
+      "icon": true,
+      "icon-size": 18,
+      "tooltip": true
+    },
+
+    "hyprland/workspaces": {
+      "disable-scroll-wraparound": true,
+      "smooth-scrolling-threshold": 4,
+      "enable-bar-scroll": true,
+      "format": "{icon}",
+      "show-special": true,
+      "special-visible-only": false,
+      "format-icons": {
+        "magic": "\uf074",
+        "zellij": "\uf120",
+        "10": "\uf0b4",
+        "lock": "\uf023"
+      }
+    },
+
+    "pulseaudio#output": {
+      "format": "{icon} {volume}%",
+      "format-bluetooth": "{icon}\uf0a9 {volume}%",
+      "format-source-muted": "{volume}",
+      "format-icons": {
+        "headphone": "\uf025",
+        "hands-free": "\uf025",
+        "headset": "\uf025",
+        "phone": "\uf0d5",
+        "portable": "\uf0d5",
+        "car": "\uf0b9",
+        "default": ["\uf027", "\uf028"]
+      },
+      "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "on-click-right": "pwvucontrol",
+      "on-scroll-down": "sh -c 'vol=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -oP \"\\d+(?=%)\" | head -1); if [ \"$vol\" -lt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ +2%; else pactl set-sink-volume @DEFAULT_SINK@ 110%; fi'",
+      "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ -2%",
+      "tooltip": true,
+      "scroll-step": 4
+    },
+
+    "pulseaudio#input": {
+      "format": "\ue903 {format_source}%",
+      "format-source": "{volume}",
+      "format-source-muted": "{volume}",
+      "on-scroll-down": "sh -c 'vol=$(pactl get-source-volume @DEFAULT_SOURCE@ | grep -oP \"\\d+(?=%)\" | head -1); if [ \"$vol\" -lt 100 ]; then pactl set-source-volume @DEFAULT_SOURCE@ +2%; else pactl set-source-volume @DEFAULT_SOURCE@ 110%; fi'",
+      "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ -2%",
+      "max-volume": "100",
+      "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+      "on-click-right": "pwvucontrol",
+      "tooltip-format": "{source_desc}",
+      "scroll-step": 4
+    },
+
+    "temperature": {
+      "critical-threshold": 90,
+      "interval": 4,
+      "format": "{icon} {temperatureC}\u00b0",
+      "format-icons": ["\uf2cb", "\uf2ca", "\uf2c9", "\uf2c8", "\uf2c7"],
+      "tooltip": false
+    },
+
+    "tray": {
+      "icon-size": 18,
+      "spacing": 8
+    },
+
+    "custom/spacer1": {
+      "format": "\ue0be",
+      "tooltip": false
+    },
+
+    "custom/spacer2": {
+      "format": "\ue0be",
+      "tooltip": false
+    },
+
+    "custom/spacer3": {
+      "format": "\ue0be",
+      "tooltip": false
+    },
+
+    "custom/spacer4": {
+      "format": "\ue0be",
+      "tooltip": false
+    },
+
+    "custom/trayicon": {
+      "format": "\u15e7 ",
+      "tooltip": false
+    }
+  }
+]

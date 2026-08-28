@@ -1,0 +1,40 @@
+{
+  "include": [
+    "~/.config/waybar/presets/mechabar/modules/*.jsonc",
+    "~/.config/waybar/presets/mechabar/modules/custom/*.jsonc",
+    "~/.config/waybar/presets/mechabar/modules/hyprland/*.jsonc"
+  ],
+
+  "modules-left": [
+    "custom/user",
+    "custom/left_div#1",
+    "hyprland/workspaces",
+    "custom/right_div#1",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "hyprland/language",
+    "temperature",
+    "memory",
+    "cpu",
+    "custom/distro",
+    "idle_inhibitor",
+    "clock#time",
+    "clock#date",
+    "network",
+    "bluetooth",
+    "custom/update"
+  ],
+  "modules-right": [
+    "mpris",
+    "group/pulseaudio",
+    "custom/power"
+  ],
+  "layer": "top",
+  "height": 28,
+  "width": 0,
+  "margin": "0 4px",
+  "spacing": 8,
+  "mode": "dock",
+  "reload_style_on_change": true
+}

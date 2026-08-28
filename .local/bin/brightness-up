@@ -1,0 +1,9 @@
+#!/bin/bash
+CURRENT=$(ddcutil getvcp 10 2>/dev/null | grep -oP 'current value =\s+\K\d+')
+MAX=$(ddcutil getvcp 10 2>/dev/null | grep -oP 'maximum value =\s+\K\d+')
+if [ -n "$CURRENT" ] && [ -n "$MAX" ]; then
+  STEP=$((MAX / 10))
+  NEW=$((CURRENT + STEP))
+  [ "$NEW" -gt "$MAX" ] && NEW=$MAX
+  ddcutil setvcp 10 "$NEW"
+fi

@@ -1,0 +1,15 @@
+{
+  "memory": {
+    "interval": 10,
+    "format": "\uf01a {percentage}%",
+    "format-warning": "\uf027 {percentage}%",
+    "format-critical": "\uf027 {percentage}%",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "min-length": 7,
+    "max-length": 7,
+    "tooltip-format": "Memory Used: {used:0.0f}/{total:0.0f} GiB"
+  }
+}

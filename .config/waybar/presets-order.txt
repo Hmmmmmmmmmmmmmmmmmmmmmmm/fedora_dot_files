@@ -1,0 +1,5 @@
+minimal
+minimal.2
+mocha-power
+mechabar
+nixos-sunny

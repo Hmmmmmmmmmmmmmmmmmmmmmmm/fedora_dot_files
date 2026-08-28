@@ -1,0 +1,79 @@
+configuration {
+  modi: "drun,run,filebrowser";
+  font: "JetBrains Mono 12";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  terminal: "foot";
+  drun-display-format: "{name}";
+  sort: true;
+  disable-history: false;
+}
+
+window {
+  width: 600px;
+  border: 1px;
+  border-color: rgba(203,166,247,0.3);
+  border-radius: 16px;
+  background-color: rgba(30,30,46,0.95);
+  padding: 8px;
+}
+
+inputbar {
+  padding: 8px;
+  margin: 0 0 8px 0;
+  background-color: rgba(39,39,60,0.95);
+  border-radius: 12px;
+  text-color: #cdd6f4;
+  placeholder-color: #a6adc8;
+}
+
+entry {
+  placeholder: "Search...";
+  text-color: #cdd6f4;
+  placeholder-color: #a6adc8;
+}
+
+listview {
+  padding: 0;
+  margin: 0;
+}
+
+element {
+  padding: 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  text-color: #cdd6f4;
+  background-color: transparent;
+}
+
+element selected {
+  background-color: rgba(49,50,68,0.9);
+  text-color: #cba6f7;
+}
+
+element-icon {
+  size: 24px;
+  margin: 0 12px 0 4px;
+}
+
+element-text {
+  text-color: inherit;
+}
+
+scrollbar {
+  width: 4px;
+  handle-width: 4px;
+  handle-color: #cba6f7;
+}
+
+prompt {
+  enabled: false;
+}
+
+message {
+  padding: 8px;
+  margin: 8px 0 0 0;
+  background-color: rgba(39,39,60,0.95);
+  border-radius: 12px;
+  text-color: #a6adc8;
+}

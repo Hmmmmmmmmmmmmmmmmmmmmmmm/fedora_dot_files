@@ -1,0 +1,13 @@
+{
+  "temperature": {
+    "thermal-zone": 1,
+    "critical-threshold": 90,
+    "interval": 10,
+    "format-critical": "\uf026 {temperatureC}",
+    "format": "{icon} {temperatureC}",
+    "format-icons": ["\uf0c3", "\uf50f", "\uf0c2"],
+    "min-length": 8,
+    "max-length": 8,
+    "tooltip-format": "Temperature in Fahrenheit: {temperatureF}"
+  }
+}

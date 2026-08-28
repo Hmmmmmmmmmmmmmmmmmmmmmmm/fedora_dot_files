@@ -1,0 +1,99 @@
+configuration {
+  modi: "drun,run";
+  font: "JetBrains Mono 12";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  location: 0;
+  x-offset: 0;
+  y-offset: 0;
+  width: 600;
+  lines: 8;
+  line-margin: 8;
+  padding: 16;
+  terminal: "foot";
+  drun-display-format: "{name}";
+  disable-history: false;
+  matching: fuzzy;
+  sort: true;
+}
+
+@theme "/dev/null"
+
+* {
+  bg-col:         rgba(30, 30, 46, 0.95);
+  bg-col-alt:     rgba(39, 39, 60, 0.95);
+  bg-col-hover:   rgba(49, 50, 68, 0.90);
+  fg-col:         #cdd6f4;
+  fg-col-alt:     #a6adc8;
+  fg-col-hover:   #cdd6f4;
+  accent:         #cba6f7;
+  border-col:     rgba(203, 166, 247, 0.3);
+  width:          600;
+}
+
+window {
+  width: 600px;
+  border: 1px;
+  border-color: @border-col;
+  border-radius: 16px;
+  background-color: @bg-col;
+  padding: 8px;
+}
+
+inputbar {
+  padding: 8px;
+  margin: 0 0 8px 0;
+  background-color: @bg-col-alt;
+  border-radius: 12px;
+  text-color: @fg-col;
+  placeholder-color: @fg-col-alt;
+}
+
+entry {
+  placeholder: "Search...";
+}
+
+listview {
+  padding: 0;
+  margin: 0;
+}
+
+element {
+  padding: 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  text-color: @fg-col;
+  background-color: transparent;
+}
+
+element selected {
+  background-color: @bg-col-hover;
+  text-color: @accent;
+}
+
+element-icon {
+  size: 24px;
+  margin: 0 12px 0 4px;
+}
+
+element-text {
+  text-color: inherit;
+}
+
+scrollbar {
+  width: 4px;
+  handle-width: 4px;
+  handle-color: @accent;
+}
+
+prompt {
+  enabled: false;
+}
+
+message {
+  padding: 8px;
+  margin: 8px 0 0 0;
+  background-color: @bg-col-alt;
+  border-radius: 12px;
+  text-color: @fg-col-alt;
+}

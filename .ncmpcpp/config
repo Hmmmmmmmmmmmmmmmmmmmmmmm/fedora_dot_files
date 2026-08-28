@@ -1,0 +1,69 @@
+# ncmpcpp configuration
+mpd_host = "localhost"
+mpd_port = 6600
+mpd_music_dir = "~/Music"
+
+# Visualizer
+visualizer_fps = 30
+visualizer_in_stereo = "yes"
+visualizer_type = "spectrum"
+visualizer_look = "◆┃"
+visualizer_color = blue, cyan, green, yellow, magenta, red
+visualizer_spectrum_smooth_look = "yes"
+
+# Colors
+colors_enabled = "yes"
+main_window_color = "default"
+current_item_prefix = "$7"
+current_item_suffix = "$9"
+current_item_inactive_column_prefix = "$2"
+current_item_inactive_column_suffix = "$9"
+now_playing_prefix = "$7"
+now_playing_suffix = "$9"
+song_columns_list_format = "(6)[]{lA} (50)[cyan]{a} (40)[magenta]{b} (5)[yellow]{lY}"
+header_window_color = "cyan"
+volume_color = "default"
+progressbar_color = "black"
+progressbar_elapsed_color = "cyan"
+statusbar_color = "default"
+alternative_ui_separator_color = "black"
+window_border_color = "cyan"
+
+# Browser
+browser_display_mode = "columns"
+
+# Song format
+song_status_format = "$7%a - %t $9"
+song_list_format = "$7%a - $6%t $9"
+song_library_format = "{{%a - %t} (%b)}"
+
+# Search
+search_engine_display_mode = "columns"
+search_engine_default_search_mode = 1
+display_bitrate = "yes"
+
+# Playlist
+playlist_disable_highlight_delay = 5
+playlist_shorten_total_times = "yes"
+playlist_show_remaining_time = "no"
+
+# Misc
+ignore_leading_the = "yes"
+external_editor = "vim"
+use_console_editor = "yes"
+autocenter_mode = "yes"
+centered_cursor = "yes"
+progressbar_look = "━━━"
+cyclic_scrolling = "no"
+empty_tag_color = "default"
+header_visibility = "yes"
+enable_window_title = "yes"
+media_library_primary_tag = "album_artist"
+default_place_to_search_in = "database"
+startup_screen = "playlist"
+lines_scrolled = 2
+
+# Keys
+follow_now_playing_lyrics = "yes"
+fetch_lyrics_for_current_song_in_background = "yes"
+allow_for_physical_item_deletion = "no"

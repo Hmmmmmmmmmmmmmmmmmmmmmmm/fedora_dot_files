@@ -1,0 +1,195 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 11pt;
+}
+
+$bg:      rgba(30, 30, 46, 0.3);
+$surface: rgba(30, 30, 46, 0.5);
+$overlay: rgba(69, 71, 90, 0.4);
+$text:    #cdd6f4;
+$subtext: #a6adc8;
+$accent:  #89b4fa;
+$green:   #a6e3a1;
+$red:     #f38ba8;
+$mauve:   #cba6f7;
+
+.dashboard {
+  padding: 60px 40px 20px;
+  min-height: 600px;
+}
+
+.sys-section {
+  margin-bottom: 16px;
+}
+
+.sys-module {
+  background: $surface;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 200px;
+}
+
+.sys-title {
+  color: $accent;
+  font-weight: bold;
+  font-size: 10pt;
+  margin-bottom: 6px;
+}
+
+.sys-text {
+  color: $text;
+  font-size: 10pt;
+}
+
+.sys-temp {
+  color: $subtext;
+  font-size: 9pt;
+}
+
+.sys-bar {
+  background: $overlay;
+  border-radius: 6px;
+  min-height: 16px;
+  margin: 4px 0;
+}
+
+.sys-bar-fill {
+  border-radius: 6px;
+  min-height: 16px;
+}
+
+.sys-bar-label {
+  color: $text;
+  font-size: 9pt;
+  padding: 0 6px;
+}
+
+.music-module {
+  background: $surface;
+  border-radius: 12px;
+  padding: 16px 20px;
+  min-width: 300px;
+}
+
+.music-title {
+  color: $mauve;
+  font-weight: bold;
+  font-size: 12pt;
+  margin-bottom: 8px;
+}
+
+.music-track {
+  color: $text;
+  font-size: 14pt;
+  font-weight: bold;
+}
+
+.music-artist {
+  color: $subtext;
+  font-size: 11pt;
+  margin-bottom: 12px;
+}
+
+.music-progress {
+  background: $overlay;
+  border-radius: 4px;
+  min-height: 6px;
+  margin-bottom: 4px;
+}
+
+.music-progress-fill {
+  border-radius: 4px;
+  min-height: 6px;
+}
+
+.music-time {
+  margin-bottom: 12px;
+}
+
+.music-time-text {
+  color: $subtext;
+  font-size: 9pt;
+}
+
+.music-controls {
+  margin-bottom: 8px;
+}
+
+.ctrl-btn {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 24px;
+  padding: 6px 14px;
+}
+
+.ctrl-btn:hover {
+  background: $overlay;
+}
+
+.ctrl-icon {
+  color: $text;
+  font-size: 16pt;
+}
+
+.music-queue {
+  color: $subtext;
+  font-size: 9pt;
+  margin-top: 4px;
+}
+
+.dock {
+  background: $surface;
+  border-radius: 16px;
+  padding: 8px 16px;
+  margin-top: 12px;
+}
+
+.dock-btn {
+  background: transparent;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+.dock-btn:hover {
+  background: $overlay;
+}
+
+.dock-icon {
+  font-size: 18pt;
+}
+
+.notepad-module {
+  background: $surface;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 40px;
+}
+
+.notepad-title {
+  color: $green;
+  font-weight: bold;
+  font-size: 12pt;
+  margin-bottom: 8px;
+}
+
+.notepad-entry {
+  background: $overlay;
+  color: $text;
+  font-size: 11pt;
+  padding: 8px 12px;
+  border-radius: 8px;
+  min-height: 200px;
+}
+
+.strip {
+  background: $surface;
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 12px 40px;
+}
+
+.strip-text {
+  color: $text;
+  font-size: 10pt;
+  margin: 0 8px;
+}

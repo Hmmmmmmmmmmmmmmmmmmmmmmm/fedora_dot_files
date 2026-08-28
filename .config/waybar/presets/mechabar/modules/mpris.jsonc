@@ -1,0 +1,15 @@
+{
+  "mpris": {
+    "format": "{player_icon} {title} - {artist}",
+    "format-paused": "{status_icon} {title} - {artist}",
+    "tooltip-format": "Playing: {title} - {artist}",
+    "tooltip-format-paused": "Paused: {title} - {artist}",
+    "player-icons": {
+      "default": "\uf410"
+    },
+    "status-icons": {
+      "paused": "\uf3e4"
+    },
+    "max-length": 1000
+  }
+}

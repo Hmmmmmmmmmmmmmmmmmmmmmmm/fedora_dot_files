@@ -1,0 +1,221 @@
+#!/bin/bash
+
+CONFIG_DIR="$HOME/.config/hypr/wallpapers"
+CONFIG_FILE="$CONFIG_DIR/wallpapers.conf"
+HYPRPAPER_CONF="$HOME/.config/hypr/hyprpaper.conf"
+DEFAULT_IMG=""
+[ -f "$CONFIG_FILE" ] && source "$CONFIG_FILE"
+[ -n "$default" ] && DEFAULT_IMG="$default"
+
+ensure_config() {
+  mkdir -p "$CONFIG_DIR"
+}
+
+write_config() {
+  local key="$1" val="$2"
+  if grep -q "^${key}=" "$CONFIG_FILE" 2>/dev/null; then
+    sed -i "s|^${key}=.*|${key}=${val}|" "$CONFIG_FILE"
+  else
+    echo "${key}=${val}" >> "$CONFIG_FILE"
+  fi
+  source "$CONFIG_FILE"
+  [ -n "$default" ] && DEFAULT_IMG="$default"
+}
+
+update_hyprpaper_conf() {
+  local img
+  echo -n > "$HYPRPAPER_CONF"
+  [ -n "$DEFAULT_IMG" ] && echo "preload = $DEFAULT_IMG" >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/1.png" ]  && echo "preload = $CONFIG_DIR/1.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/2.png" ]  && echo "preload = $CONFIG_DIR/2.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/3.png" ]  && echo "preload = $CONFIG_DIR/3.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/4.png" ]  && echo "preload = $CONFIG_DIR/4.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/5.png" ]  && echo "preload = $CONFIG_DIR/5.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/6.png" ]  && echo "preload = $CONFIG_DIR/6.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/7.png" ]  && echo "preload = $CONFIG_DIR/7.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/8.png" ]  && echo "preload = $CONFIG_DIR/8.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/9.png" ]  && echo "preload = $CONFIG_DIR/9.png"  >> "$HYPRPAPER_CONF"
+  [ -f "$CONFIG_DIR/10.png" ] && echo "preload = $CONFIG_DIR/10.png" >> "$HYPRPAPER_CONF"
+  echo "wallpaper = ,${DEFAULT_IMG:-/dev/null}" >> "$HYPRPAPER_CONF"
+}
+
+preload_all() {
+  ensure_config
+  local wallpapers=("$DEFAULT_IMG")
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    [ -f "$CONFIG_DIR/$i.png" ] && wallpapers+=("$CONFIG_DIR/$i.png")
+  done
+  for img in "${wallpapers[@]}"; do
+    [ -n "$img" ] && hyprctl hyprpaper preload "$img" 2>/dev/null
+  done
+}
+
+set_wallpaper() {
+  local ws="$1" path="$2"
+  if [ "$ws" = "default" ]; then
+    ensure_config
+    cp "$path" "$CONFIG_DIR/default.png" 2>/dev/null || true
+    write_config "default" "$(realpath "$path")"
+    hyprctl hyprpaper preload "$(realpath "$path")" 2>/dev/null
+    update_hyprpaper_conf
+    hyprctl hyprpaper wallpaper ",$(realpath "$path")"
+  else
+    ensure_config
+    cp "$path" "$CONFIG_DIR/$ws.png" 2>/dev/null || true
+    write_config "$ws" "$CONFIG_DIR/$ws.png"
+    hyprctl hyprpaper preload "$CONFIG_DIR/$ws.png" 2>/dev/null
+    update_hyprpaper_conf
+    hyprctl hyprpaper wallpaper ",$CONFIG_DIR/$ws.png"
+  fi
+}
+
+unset_wallpaper() {
+  local ws="$1"
+  local img="$CONFIG_DIR/$ws.png"
+  [ -f "$img" ] && hyprctl hyprpaper unload "$img" 2>/dev/null
+  rm -f "$img"
+  sed -i "/^${ws}=/d" "$CONFIG_FILE" 2>/dev/null
+  update_hyprpaper_conf
+  hyprctl hyprpaper wallpaper ",${DEFAULT_IMG:-/dev/null}"
+}
+
+show_status() {
+  if [ -f "$CONFIG_FILE" ]; then
+    echo "=== Wallpaper config ==="
+    cat "$CONFIG_FILE"
+    echo ""
+  fi
+  echo "=== Files ==="
+  ls -la "$CONFIG_DIR/" 2>/dev/null || echo "(empty)"
+}
+
+live_start() {
+  local ws="$1" video="$2"
+  if ! command -v mpvpaper &>/dev/null; then
+    echo "mpvpaper not installed. Install it first:"
+    echo "  sudo dnf install mpvpaper"
+    echo "  or: cargo install mpvpaper"
+    exit 1
+  fi
+  [ ! -f "$video" ] && echo "File not found: $video" && exit 1
+  local dark="$CONFIG_DIR/.mpvpaper_dark.png"
+  if [ ! -f "$dark" ]; then
+    convert -size 1x1 x:'#000000' "$dark" 2>/dev/null || \
+      echo "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" | base64 -d > "$dark"
+  fi
+  hyprctl hyprpaper preload "$dark" 2>/dev/null
+  hyprctl hyprpaper wallpaper ",$dark"
+  local instance
+  instance=$(find /tmp/hypr -maxdepth 1 -type s 2>/dev/null | head -1)
+  [ -z "$instance" ] && instance="/tmp/hypr/${HYPRLAND_INSTANCE_SIGNATURE}"
+  nohup mpvpaper -o "loop" -n "mpvpaper_ws${ws}" -l overlay "*" "$video" >/dev/null 2>&1 &
+  echo "Live wallpaper started on WS$ws: $video"
+  echo "Stop with: ws-wallpaper live-off $ws"
+}
+
+live_stop() {
+  local ws="$1"
+  local name="mpvpaper_ws${ws}"
+  pkill -f "mpvpaper.*${name}" 2>/dev/null || pkill -f "mpvpaper" 2>/dev/null
+  sleep 0.5
+  local wpid
+  wpid=$(hyprctl clients -j 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); [print(c['pid'],c.get('title','')) for c in d if 'mpvpaper' in c.get('title','')]" 2>/dev/null | head -1 | awk '{print $1}')
+  [ -n "$wpid" ] && kill "$wpid" 2>/dev/null
+  local dark="$CONFIG_DIR/.mpvpaper_dark.png"
+  hyprctl hyprpaper unload "$dark" 2>/dev/null
+  local current_ws
+  current_ws=$(hyprctl activeworkspace -j 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin)['id'])" 2>/dev/null)
+  if [ -n "$current_ws" ] && [ -f "$CONFIG_DIR/$current_ws.png" ]; then
+    hyprctl hyprpaper wallpaper ",$CONFIG_DIR/$current_ws.png"
+  elif [ -n "$DEFAULT_IMG" ]; then
+    hyprctl hyprpaper wallpaper ",$DEFAULT_IMG"
+  fi
+  echo "Live wallpaper stopped on WS$ws"
+}
+
+daemon() {
+  echo "Starting ws-wallpaper daemon..."
+  preload_all
+  apply_current() {
+    local ws
+    ws=$(hyprctl activeworkspace -j 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin)['id'])" 2>/dev/null)
+    [ -z "$ws" ] && return
+    if [ -f "$CONFIG_DIR/$ws.png" ]; then
+      hyprctl hyprpaper wallpaper ",$CONFIG_DIR/$ws.png"
+    elif [ -n "$DEFAULT_IMG" ]; then
+      hyprctl hyprpaper wallpaper ",$DEFAULT_IMG"
+    fi
+  }
+  apply_current
+  local socket
+  socket="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+  [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ] && socket=$(ls /tmp/hypr/ 2>/dev/null | head -1) && socket="/tmp/hypr/$socket/.socket2.sock"
+  [ ! -S "$socket" ] && echo "Hyprland socket not found at $socket" && exit 1
+  socat -U - UNIX-CONNECT:"$socket" | while read -r line; do
+    case "$line" in
+      workspace\ v*)
+        ws="${line#workspace v}"
+        if [ -f "$CONFIG_DIR/$ws.png" ]; then
+          hyprctl hyprpaper wallpaper ",$CONFIG_DIR/$ws.png"
+        elif [ -n "$DEFAULT_IMG" ]; then
+          hyprctl hyprpaper wallpaper ",$DEFAULT_IMG"
+        fi
+        ;;
+    esac
+  done
+}
+
+usage() {
+  cat <<EOF
+Usage: ws-wallpaper <command> [args]
+
+Set wallpaper:
+  ws-wallpaper set default <file>      Set default wallpaper for all workspaces
+  ws-wallpaper set <1-10> <file>       Set custom wallpaper for a workspace
+  ws-wallpaper unset <1-10>            Remove custom wallpaper (falls back to default)
+
+Live wallpaper (requires mpvpaper):
+  ws-wallpaper live <ws> <video>       Start mpvpaper video on a workspace
+  ws-wallpaper live-off <ws>           Stop mpvpaper on a workspace
+
+Other:
+  ws-wallpaper daemon                  Start workspace listener (runs in background)
+  ws-wallpaper status                  Show current wallpaper config
+  ws-wallpaper reload                  Reload and re-preload all wallpapers
+EOF
+}
+
+case "${1:-help}" in
+  set)
+    [ -z "$3" ] && usage && exit 1
+    set_wallpaper "$2" "$3"
+    ;;
+  unset)
+    [ -z "$2" ] && usage && exit 1
+    unset_wallpaper "$2"
+    ;;
+  live)
+    [ -z "$3" ] && usage && exit 1
+    live_start "$2" "$3"
+    ;;
+  live-off)
+    live_stop "${2:-1}"
+    ;;
+  daemon|start)
+    daemon
+    ;;
+  status)
+    show_status
+    ;;
+  reload)
+    hyprctl hyprpaper reload 2>/dev/null
+    preload_all
+    echo "Reloaded."
+    ;;
+  help|--help|-h)
+    usage
+    ;;
+  *)
+    daemon
+    ;;
+esac

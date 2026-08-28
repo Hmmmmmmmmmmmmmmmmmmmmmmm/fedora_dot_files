@@ -1,0 +1,13 @@
+#!/bin/bash
+FILE="/home/vanitas/.cache/hypr-split-ratio"
+mkdir -p "/home/vanitas/.cache"
+[ ! -f "$FILE" ] && printf "0" > "$FILE"
+read -r IDX < "$FILE"
+IDX="${IDX:-0}"
+IDX=$(( (IDX + 1) % 3 ))
+[ "$IDX" = "1" ] && VAL="0.50"
+[ "$IDX" = "2" ] && VAL="0.75"
+[ "$IDX" = "0" ] && VAL="0.25"
+/usr/bin/hyprctl dispatch splitratio "$VAL"
+printf "%s" "$IDX" > "$FILE"
+/usr/bin/notify-send -t 800 "Split: $VAL"

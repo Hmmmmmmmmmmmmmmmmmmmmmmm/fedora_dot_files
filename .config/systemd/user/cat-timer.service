@@ -1,0 +1,17 @@
+[Unit]
+Description=20-20-20 Fat Cat Eye Care Timer
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/cat-timer/cat-timer --daemon --work 1200 --break 150 --idle-reset 150
+Restart=always
+RestartSec=10
+Environment=DISPLAY=:0
+
+# Optional: log to a file
+StandardOutput=append:%h/.local/share/cat-timer.log
+StandardError=append:%h/.local/share/cat-timer.log
+
+[Install]
+WantedBy=default.target

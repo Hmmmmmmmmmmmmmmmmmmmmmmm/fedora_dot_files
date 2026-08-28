@@ -1,0 +1,11 @@
+{
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["\ue30d", "\ue4d3", "\ue4d1", "\ue4cf", "\ue4ce", "\ue4cd", "\ue4ca", "\ue4c8", "\ue39b"],
+    "min-length": 7,
+    "max-length": 7,
+    "on-scroll-up": "~/.config/waybar/presets/mechabar/scripts/backlight up",
+    "on-scroll-down": "~/.config/waybar/presets/mechabar/scripts/backlight down",
+    "tooltip-format": "Screen Brightness"
+  }
+}

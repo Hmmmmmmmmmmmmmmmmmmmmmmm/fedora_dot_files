@@ -1,0 +1,43 @@
+{
+  "group/pulseaudio": {
+    "orientation": "horizontal",
+    "modules": [
+      "pulseaudio#output",
+      "pulseaudio#input"
+    ],
+    "drawer": {
+      "transition-left-to-right": false
+    }
+  },
+
+  "pulseaudio#output": {
+    "format": "{icon} {volume}%",
+    "format-muted": "{icon} {volume}%",
+    "format-icons": {
+      "default": [ "\uf555", "\uf560", "\uf564" ],
+      "default-muted": "\uf55f",
+      "headphone": "\uf2cb",
+      "headphone-muted": "\uf34e",
+      "headset": "\uf2ce",
+      "headset-muted": "\uf2d0"
+    },
+    "min-length": 7,
+    "max-length": 7,
+    "on-click": "~/.config/waybar/presets/mechabar/scripts/volume output mute",
+    "on-scroll-up": "~/.config/waybar/presets/mechabar/scripts/volume output raise",
+    "on-scroll-down": "~/.config/waybar/presets/mechabar/scripts/volume output lower",
+    "tooltip-format": "<b>Output Device</b>: {desc}"
+  },
+
+  "pulseaudio#input": {
+    "format": "{format_source}",
+    "format-source": "\uf36d {volume}%",
+    "format-source-muted": "\uf36e {volume}%",
+    "min-length": 7,
+    "max-length": 7,
+    "on-click": "~/.config/waybar/presets/mechabar/scripts/volume input mute",
+    "on-scroll-up": "~/.config/waybar/presets/mechabar/scripts/volume input raise",
+    "on-scroll-down": "~/.config/waybar/presets/mechabar/scripts/volume input lower",
+    "tooltip-format": "<b>Input Device</b>: {desc}"
+  }
+}

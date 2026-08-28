@@ -1,0 +1,20 @@
+{
+  "battery": {
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "{icon} {capacity}%",
+    "format-icons": ["\uf08e", "\uf07b", "\uf07c", "\uf07d", "\uf07e", "\uf07f", "\uf080", "\uf081", "\uf082", "\uf079"],
+    "format-charging": "\uf241 {capacity}%",
+    "min-length": 7,
+    "max-length": 7,
+    "tooltip-format": "<b>Discharging</b>: {time}",
+    "tooltip-format-charging": "<b>Charging</b>: {time}",
+    "events": {
+      "on-discharging-warning": "notify-send 'Battery Low (20%)' -u critical -i 'battery-020' -h string:x-canonical-private-synchronous:battery",
+      "on-discharging-critical": "notify-send 'Battery Critical (10%)' -u critical -i 'battery-010' -h string:x-canonical-private-synchronous:battery",
+      "on-charging-100": "notify-send 'Battery Full (100%)' -i 'battery-100-charged' -h string:x-canonical-private-synchronous:battery"
+    }
+  }
+}
